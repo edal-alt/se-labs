@@ -1,44 +1,56 @@
-ï»¿# Lab 6 - REST Endpoints
+# Lab 6 — REST Endpoints (Spring Boot)
 
-Spring Boot 3.3.5 / Java 20 project implementing REST endpoints for password quality and email address validity, with unit tests.
+CSE 2102 Software Engineering — Lab 6
 
-## Layout
-pom.xml                 Build configuration
-mvnw, mvnw.cmd          Maven wrapper
-src/                    All java source code
--src/main/java/com/example/Demo/demoapplications.java : Spring boot Entry point 
+## What it does
 
--src/main/java/com/example/demo/controller/MyRestController.java: Four REST endpoints
-
--src/test/java/com/example/demo/controller/MyRestControllerTest.java: 7 unit tests
-
-
-## Build
-    .\mvnw.cmd clean package
-
-## Test
-    .\mvnw.cmd test
-
-## Run
-    .\mvnw.cmd spring-boot:run
-
-Server will listen on http://localhost:8080
+A Spring Boot REST controller exposing four endpoints: a root greeting, an echo
+endpoint, an email-address validity check, and a password-quality scorer. The
+password scorer awards up to 6 points (length >= 8, length >= 12, has
+uppercase, has lowercase, has digit, has symbol) and maps the score to
+Weak (0-3), Medium (4), or Strong (5-6).
 
 ## Endpoints
 
-| Method | Path | Parameter | Returns |
-|--------|------|-----------|---------|
-| GET  | /                    | -        | Good day! |
-| POST | /say-hi-back         | data     | Echo: <data> |
-| POST | /email-address-valid | email    | Email check: <email> is Valid/Invalid email address. |
-| POST | /password-quality    | password | Password Quality: Weak/Medium/Strong (score N/6) |
+| Method | Path | Param | Returns |
+|--------|------|-------|---------|
+| GET  | / | - | Good day! |
+| POST | /say-hi-back | data (optional, default Enjoy your day!) | Echo: data |
+| POST | /email-address-valid | email | Valid if it contains @ and . |
+| POST | /password-quality | password | Weak / Medium / Strong with score x/6 |
 
-## Password Scoring
-Six checks, one endpoint each which include: length >=8, length >= 12, uppercase letter, lowercase letter, digit, & symbol.
+## Run
 
-## Validity 
-In order to be a valid format the address need to contain an '@' & '.'
+    cd Lab-06-SpringREST
+    mvn spring-boot:run
 
-## Testing
+Server listens on http://localhost:8080.
 
-MyRestControllerTest uses @WebMvcTest + MockMvc with 7 tests covering  happy paths and edge cases each endpoint .\mvnw.cmd test will report Tests run: 8, Failures: 0.
+## Test
+
+    mvn test
+
+Test class: MyRestControllerTest (JUnit, Spring Boot Test).
+
+## Try it
+
+    curl.exe -X POST "http://localhost:8080/password-quality?password=Abcdef123!"
+    curl.exe -X POST "http://localhost:8080/email-address-valid?email=a@b.com"
+    curl.exe -X POST "http://localhost:8080/say-hi-back?data=hello"
+
+## Architecture
+
+Client (curl / browser) sends HTTP to MyRestController. The controller has four
+handler methods (getRoot, say_hi_back, isEmailValid, passwordQuality). Each
+validates its input and returns a plain-text response. With @RestController
+there is no separate view layer: the response body is the view.
+
+### Pattern discussion
+
+- MVC / Controller pattern: MyRestController is the controller layer. It takes
+  HTTP parameters via @RequestParam, runs the validation / scoring logic, and
+  returns a plain-text response. With a REST @RestController there is no view
+  layer — the response body is the view.
+- Single responsibility: each endpoint is one small method with one job.
+- Testability: JUnit tests call the controller through Spring Boot Test's
+  request helpers, so the HTTP contract is verified without a browser.

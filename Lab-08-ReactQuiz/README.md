@@ -1,56 +1,48 @@
-# Quiz Question Lab
+# Lab 8 — React Quiz with Scoring (JavaScript)
 
-## Requirements
-- npm
-- node.js
+CSE 2102 Software Engineering — Lab 8
 
-## Background information
+## What it does
 
-The lab is a version of the quiz application. All I did was make soem adjustments and some corrections to the React component and into a 'controller' folder, so the business logic can be tested. 
+A React quiz app where the scoring logic is refactored out of the components
+into a controller module (src/controllers/scoreController.js). The quiz shows
+questions from src/model/basic_questions.json, records the user's answers, and
+displays a score. An Introduction page was added, and the UI was restyled.
 
-Changes that were made: 
+## Run
 
--Refactored scoring into controller
-- Add unit tests for the controller 
-- Add functional test for the Quiz
-- Add secondf Indtroduction page 
-- Style the app w 'App.css'
+    cd Lab-08-ReactQuiz
+    npm install
+    npm start
 
-## How to run
+Open http://localhost:3000.
 
-npm install
-npm start
-open 'http://localhost:3000' on browser
+## Test
 
-## How to run the tests
+    npm test -- --watchAll=false
 
-Unit tests:
+Test files:
+- src/controllers/scoreController.test.js (unit tests for the score controller)
+- src/components/Quiz.test.js (component / functional tests with React Testing Library)
 
-    CI=true npm test -- --testPathPattern=scoreController
+## Architecture
 
-Functional tests:
+IntroductionPage.jsx -> Quiz.js -> calls calculateScore in
+src/controllers/scoreController.js. Questions come from
+src/model/basic_questions.json. Answers are tracked via components/my_state.js
+and model/MyState.js. The score display is derived from calculateScore.
 
-    CI=true npm test -- --testPathPattern=Quiz.test
+### Pattern discussion
 
-All tests once:
-
-    CI=true npm test -- --watchAll=false
-
-## Project structure
-
-    src/
-      controllers/
-        scoreController.js
-        scoreController.test.js
-      components/
-        Quiz.js
-        Quiz.test.js
-        IntroductionPage.jsx
-      model/
-        basic_questions.json
-      App.js
-      App.css
-
-## Expected outcome
-Unit tests:           10 passed
-Functional tests:     2 passed
+- MVC refactor: the scoring logic lives in scoreController.js (controller),
+  the question data and MyState live in src/model (model), and the React
+  components (Quiz, IntroductionPage) are the view. The quiz component calls
+  calculateScore() instead of computing the score inline.
+- Pure functions: calculateScore(questions, Answers) and countAnswered(answers)
+  are pure — no React dependency — so they are directly unit-testable, which
+  is what scoreController.test.js does.
+- Functional testing: Quiz.test.js renders the component with React Testing
+  Library and checks the user-visible score after answers are supplied.
+- Separation of concerns: reset() and buildScore(score, total) keep score
+  formatting out of the component; the component just renders the returned
+  string.

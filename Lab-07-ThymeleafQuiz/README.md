@@ -1,50 +1,66 @@
-﻿# Lab 7 
+# Lab 7 � Thymeleaf Quiz (Spring Boot)
 
-# What I added
+CSE 2102 Software Engineering � Lab 7
 
-## Unit tests for the models (25 tests)
+## What it does
 
-JUnit 5 tests under `src/test/java/com/example/demo/model/`:
+A server-rendered true/false quiz using Spring Boot + Thymeleaf. The controller
+serves home.html, question.html, and result.html. A Count object (kept in the
+session via @SessionAttributes) tracks question number and score; a GetQuestion
+model supplies each QuestionTrueFalse. On POST, the submitted answer is compared
+against the question's correct answer, the Count is updated, and the next
+question is rendered.
 
-- QuestionTrueFalseTest — constructor, getters, setters, null answer
-- CountTest — initial state, incrementing, negative values, answer recording,
-  score percentage
-- GetQuestionTest — nextQuestion() returns a non-null question with text and
-  is stable for the same index
-- GreetingTest — default id/content values, setter behavior
-- MyStringTest — default null, set/overwrite, empty string, null handling
+## Routes
 
-## Useful feature: tracking
+| Method | Path | Behavior |
+|--------|------|----------|
+| GET  | / | home page |
+| GET  | /get_question | show next question, increment count |
+| POST | /get_question | record answer, show next question |
+| GET  | /result | show final score |
 
-Count now has correct and total fields plus:
+## Run
 
-- `recordAnswer(boolean isCorrect)` — increments totals
-- `getScorePercent()` — returns the percentage of correct answers
+    cd Lab-07-ThymeleafQuiz
+    .\mvnw.cmd spring-boot:run
 
-`HomeController` calls `recordAnswer` on each submission and stores the updated
-`Count` in the session via `@SessionAttributes({"count", "myString"})`.
+Then open http://localhost:8080 in a browser.
 
-`question.html` shows a live **Score N/M** badge. `result.html` shows the final
-score and percentage.
+## Test
 
-### Functional tests (4 tests)
+    .\mvnw.cmd test
 
-`HomeControllerTest` uses `@SpringBootTest` + `@AutoConfigureMockMvc` to verify:
+Tests cover:
+- WebsiteApplicationTests (context loads)
+- HomeControllerTest (controller HTTP tests)
+- CountTest, GetQuestionTest, GreetingTest, MyStringTest (model unit tests)
+- QuestionTrueFalseTest (question model)
 
-- `GET /` → home view
-- `GET /get_question` → question view with `count` and `myString`
-- `POST /get_question` → question view with updated model (uses `MockHttpSession`)
-- `GET /result` → result view with `count`
+## Architecture
 
-### UI
+Model (server: Count, GetQuestion, QuestionTrueFalse, MyString) feeds the
+Controller (HomeController with @Controller + @SessionAttributes); the
+Controller renders Thymeleaf templates as the View (browser HTML). Score lives
+in the Count model and is updated by the controller on each POST.
 
-Bootstrap 5 (CDN) on `question.html` and `result.html`:
-card layout, header badges, styled radio buttons, required answers,
-full-width submit button, and a "See my score so far" link.
+Flow:
+1. Browser GET / -> home.html
+2. Browser GET /get_question -> HomeController builds a question from
+   GetQuestion + Count, puts them in the session, returns question.html
+3. Browser POST /get_question -> controller compares submitted answer with the
+   QuestionTrueFalse answer, calls count.recordAnswer, returns question.html
+4. Browser GET /result -> result.html with final score
 
-The unrelated `/greeting` demo endpoints were removed from `HomeController`.
+### Pattern discussion
 
-## How to run
-
-```bash
-./mvnw spring-boot:run
+- MVC: Spring's @Controller is the C; the model classes (Count, GetQuestion,
+  QuestionTrueFalse, MyString) are the M; the Thymeleaf templates
+  (home/question/result/greeting) are the V. The controller returns a template
+  name, not HTML � Thymeleaf renders the view server-side.
+- Session state: @SessionAttributes({"count", "myString"}) keeps the running
+  score and current question in the session across requests, so the quiz is
+  stateful without a database.
+- Testable model: the model classes have their own JUnit tests (CountTest,
+  GetQuestionTest, QuestionTrueFalseTest), so the quiz logic is verified
+  independently of the HTTP layer.
