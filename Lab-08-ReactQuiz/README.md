@@ -1,6 +1,6 @@
-# Lab 8 — React Quiz with Scoring (JavaScript)
+# Lab 8 â€” React Quiz with Scoring (JavaScript)
 
-CSE 2102 Software Engineering — Lab 8
+CSE 2102 Software Engineering â€” Lab 8
 
 ## What it does
 
@@ -39,7 +39,7 @@ and model/MyState.js. The score display is derived from calculateScore.
   components (Quiz, IntroductionPage) are the view. The quiz component calls
   calculateScore() instead of computing the score inline.
 - Pure functions: calculateScore(questions, Answers) and countAnswered(answers)
-  are pure — no React dependency — so they are directly unit-testable, which
+  are pure â€” no React dependency â€” so they are directly unit-testable, which
   is what scoreController.test.js does.
 - Functional testing: Quiz.test.js renders the component with React Testing
   Library and checks the user-visible score after answers are supplied.
@@ -48,7 +48,7 @@ and model/MyState.js. The score display is derived from calculateScore.
   string.
 
 ## Architecture Diagram
-
+```
 +------------------+   renders   +---------+   calls   +--------------------+
 | IntroductionPage | ----------> | Quiz.js | --------> | scoreController.js |
 +------------------+             +---------+           |  calculateScore()  |
@@ -58,3 +58,4 @@ and model/MyState.js. The score display is derived from calculateScore.
                                 +----------------------+
                                 | basic_questions.json |
                                 +----------------------+
+```
