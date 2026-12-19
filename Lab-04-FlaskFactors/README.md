@@ -46,6 +46,7 @@ Covers get_factor() directly (parametrized: primes, composites, 1, 360) and
 the /factor endpoint for prime (13), composite (12), missing inINT,
 non-integer inINT.
 
+## Architecture Diagram
 ```
 +----------------+   GET /factor?inINT=n   +--------------------+
 |    Client      | ----------------------> |  factor handler    |
@@ -54,7 +55,8 @@ non-integer inINT.
                                                      |
                                           missing / bad int?
                                             |yes -> 400 error
-                                            |no
+                                            |no  ->  
+                                        
                                                      v
                                            +--------------------+
                                            |    get_factor(n)   |
@@ -68,17 +70,10 @@ non-integer inINT.
                                            +--------------------+
 ```
 
-## Architecture
-
-Client sends GET /factor?inINT=n to the factor route handler. The handler
-parses and validates the query parameter, delegates the math to get_factor(),
-and serializes the result to JSON. Validation failures return HTTP 400 with a
-JSON error body.
-
 ## Pattern discussion
 
 - Route/Controller: Flask's @app.route decorator maps each HTTP request to a
-  handler function. The /factor handler parses and validates the query
+  handler function. The factor handler parses and validates the query
   parameter, delegates the math to get_factor(), and serializes the result to
   JSON.
 - Separation of concerns: get_factor() is a pure function with no Flask
