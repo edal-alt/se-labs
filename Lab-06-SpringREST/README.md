@@ -1,11 +1,11 @@
-# Lab 6 — REST Endpoints (Spring Boot)
+# Lab 6 â€” REST Endpoints (Spring Boot)
 
-CSE 2102 Software Engineering — Lab 6
+CSE 2102 Software Engineering â€” Lab 6
 
 ## What it does
 
-A Spring Boot REST controller exposing four endpoints: a root greeting, an echo
-endpoint, an email-address validity check, and a password-quality scorer. The
+A Spring Boot REST controller has four endpoint which include,
+an email-address validity check, and a password-quality scorer. The
 password scorer awards up to 6 points (length >= 8, length >= 12, has
 uppercase, has lowercase, has digit, has symbol) and maps the score to
 Weak (0-3), Medium (4), or Strong (5-6).
@@ -50,12 +50,14 @@ there is no separate view layer: the response body is the view.
 - MVC / Controller pattern: MyRestController is the controller layer. It takes
   HTTP parameters via @RequestParam, runs the validation / scoring logic, and
   returns a plain-text response. With a REST @RestController there is no view
-  layer — the response body is the view.
+  layer â€” the response body is the view.
 - Single responsibility: each endpoint is one small method with one job.
 - Testability: JUnit tests call the controller through Spring Boot Test's
   request helpers, so the HTTP contract is verified without a browser.
 
 ## Architecture Diagram
+
+```
 
 +----------------+         HTTP          +----------------------+
 | curl / browser | --------------------> |   MyRestController   |
@@ -70,3 +72,4 @@ there is no separate view layer: the response body is the view.
                                          +----------------------+
                                          | plain-text response  |
                                          +----------------------+
+```
