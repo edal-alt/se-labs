@@ -6,11 +6,11 @@ Flask (pip install flask)
 
 # How to run
 
-python app.py
+#1 python app.py
 
-make sure its running on http://127.0.0.1:5000
+#2 make sure its running on http://127.0.0.1:5000
 
-Open new terminal (test endpoints)
+#3 Open new terminal (test endpoints)
 
 To Add a subscriber:
 
@@ -31,3 +31,31 @@ Publish:
 
 curl.exe -X POST -H "Content-Type: application/json" -d
 "{"subject-update":"buy IBM"}" http://localhost:5000/update-and-notify
+
+```
+
+## Architecture Diagram
+
+```
++--------------------+   POST /add-subscriber     +--------------------------+
+|  Publisher (curl)  | -------------------------> |                          |
++--------------------+                            |     Flask app.py         |
+                                                  |                          |
++--------------------+   POST /update-and-notify |  Subscriber store        |
+|  Publisher (curl)  | -------------------------> |  name -> URI             |
++--------------------+                            |                          |
+                                                  |  for each subscriber:    |
++--------------------+   GET /list-subscribers   |    print notification    |
+|  Publisher (curl)  | <-----------------------> |                          |
++--------------------+                            |                          |
+                                                  +--------------------------+
+```
+
+## Pattern Discussion 
+- Publish-Subsribe (Observer): server is the publisher that keeps a list of subscribers (name + URI).
+POST update and notify goes through the list and notifies everyone (prints on the backend). Adding
+or removing subscribers changes the list but not the publish code (publisher doesn't need to know who
+to listen to).
+- REST reaource style: each action has its own endpoint (add-subscriber, delete-subscriber, list-subscribers,
+update-and-notify) and uses JSON for the request body.
+- Controller (MVC): Flask route functions are the controller, the subscriber list is the model and JSON response is the view.
