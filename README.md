@@ -32,6 +32,6 @@ Each lab has its own README (build/run/test + architecture diagram + pattern dis
 
 ## Notes
 
-- Lab 1 source was lost (corrupt zip) - README documents it from spec.
+- Lab 1 source recovered from github.com/edal-alt/j2026-09-01.
 - Labs 4 and 5 are Python; the rest are Java or JavaScript.
 - Videos are in each lab folder.
