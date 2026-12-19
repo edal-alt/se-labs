@@ -1,6 +1,6 @@
-# Lab 7 — Thymeleaf Quiz (Spring Boot)
+# Lab 7 â€” Thymeleaf Quiz (Spring Boot)
 
-CSE 2102 Software Engineering — Lab 7
+CSE 2102 Software Engineering â€” Lab 7
 
 ## What it does
 
@@ -57,7 +57,7 @@ Flow:
 - MVC: Spring's @Controller is the C; the model classes (Count, GetQuestion,
   QuestionTrueFalse, MyString) are the M; the Thymeleaf templates
   (home/question/result/greeting) are the V. The controller returns a template
-  name, not HTML — Thymeleaf renders the view server-side.
+  name, not HTML â€” Thymeleaf renders the view server-side.
 - Session state: @SessionAttributes({"count", "myString"}) keeps the running
   score and current question in the session across requests, so the quiz is
   stateful without a database.
@@ -66,7 +66,7 @@ Flow:
   independently of the HTTP layer.
 
 ## Architecture Diagram
-
+```
 +---------------------------+  GET/POST /get_question  +------------------+
 | View: Thymeleaf templates | <-----------------------> |  HomeController  |
 | (home / question / result)|                           | @Controller      |
@@ -80,3 +80,4 @@ Flow:
                                                         | QuestionTrueFalse|
                                                         | MyString         |
                                                         +------------------+
+```
