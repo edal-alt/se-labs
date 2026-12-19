@@ -32,7 +32,7 @@ Publish:
 curl.exe -X POST -H "Content-Type: application/json" -d
 "{"subject-update":"buy IBM"}" http://localhost:5000/update-and-notify
 
-```
+
 
 ## Architecture Diagram
 
@@ -56,6 +56,7 @@ curl.exe -X POST -H "Content-Type: application/json" -d
 POST update and notify goes through the list and notifies everyone (prints on the backend). Adding
 or removing subscribers changes the list but not the publish code (publisher doesn't need to know who
 to listen to).
-- REST reaource style: each action has its own endpoint (add-subscriber, delete-subscriber, list-subscribers,
-update-and-notify) and uses JSON for the request body.
-- Controller (MVC): Flask route functions are the controller, the subscriber list is the model and JSON response is the view.
+- REST reaource style: each action has its own endpoint (add-subscriber, delete-subscriber, list-
+subscribers, update-and-notify) and uses JSON for the request body.
+- Controller (MVC): Flask route functions are the controller, the subscriber list is the model and
+JSON response is the view.
