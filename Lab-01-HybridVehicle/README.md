@@ -1,6 +1,6 @@
-# Lab 1 — Hybrid Vehicle Inheritance (Java)
+# Lab 1 â€” Hybrid Vehicle Inheritance (Java)
 
-CSE 2102 Software Engineering — Lab 1
+CSE 2102 Software Engineering â€” Lab 1
 
 Original Lab 1 source zip was corrupted and could not be extracted.
 This README documents the lab from its specification.
@@ -25,6 +25,32 @@ and average MPG (MPG + MPGe) / 2.
 
 GasolineInterface and ElectricInterface are two interfaces; HybridVehicle
 implements both. CarRunner instantiates HybridVehicle and calls the calc methods.
+
+## Architecture Diagram
+
+```
+        +---------------------+          +---------------------+
+        | GasolineInterface   |          |  ElectricInterface  |
+        | +calcGasMPG()       |          | +calcMPGe()         |
+        | +setMilesfromGas()  |          | +setElectricMiles() |
+        | +setGallonsfromGas()|          | +setTotalkWh()      |
+        +----------+----------+          +----------+----------+
+                   ^                                ^
+                   | implements                     | implements
+                   +----------+          +----------+
+                              |          |
+                          +---v----------v---+
+                          |  HybridVehicle   |
+                          |  (both energy    |
+                          |   modes)         |
+                          +--------+---------+
+                                   ^
+                                   | creates
+                          +--------+---------+
+                          |    CarRunner     |
+                          |  main() demo     |
+                          +------------------+
+```
 
 ## Pattern discussion
 
