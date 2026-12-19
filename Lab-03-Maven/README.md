@@ -1,6 +1,6 @@
-# Lab 3 — Pizza Factory (Maven)
+# Lab 3 â€” Pizza Factory (Maven)
 
-CSE 2102 Software Engineering — Lab 3
+CSE 2102 Software Engineering â€” Lab 3
 
 ## What this system does
 
@@ -35,29 +35,43 @@ Expected: OK, 16 tests.
 
 ## Architecture
 
-Pizza is the abstract base with prepare/bake/cut/box. Four concrete pizzas
+Pizza is the base with prepare/bake/cut/box. Four concrete pizzas
 (CheesePizza, GreekPizza, PepperoniPizza, GlutenFreePizza) extend it.
 PizzaFactory creates pizzas by type. PizzaStore holds a PizzaFactory and
 orderPizza() calls factory.createPizza then runs the four steps. Main
 instantiates PizzaStore and orders each pizza type.
 
+```
+                  +-------------------+
+                  |       Pizza       |  <<abstract>>
+                  | prepare()         |
+                  | bake()            |
+                  | cut()             |
+                  | box()             |
+                  +---------^---------+
+                            | extends
+        +-----------+-------+-------+-----------+
+        |           |               |           |
+  CheesePizza   GreekPizza   PepperoniPizza  GlutenFreePizza
+
+  +-------------------+  creates   +-------------------+
+  |   PizzaFactory    | ---------> |       Pizza       |
+  +-------------------+            +-------------------+
+            ^
+            | holds
+  +-------------------+
+  |    PizzaStore     | <--------- Main
+  | orderPizza(type)  |
+  +-------------------+
+```
+
 ### Pattern discussion
 
 - Factory pattern: PizzaFactory.createPizza(String type) centralizes object
-  creation. PizzaStore never calls new CheesePizza() directly; it asks the
-  factory. Adding a new pizza type means adding a subclass and one branch in
-  the factory - PizzaStore does not change.
+  creation. PizzaStore asks the facotry to new CheesePizza(). Adding a new
+  pizza type means adding a subclass and one branch in the factory.
 - Liskov Substitution Principle: every concrete pizza is a valid substitute
   for Pizza. PizzaStore.orderPizza() depends only on Pizza, so any new pizza
   type works without touching the store.
 - Template method (informal): Pizza defines the ordered steps
   (prepare, bake, cut, box); subclasses supply the specifics.
-
-## Maven layout:
-Lab-03-Maven
-      pom.xml
-      src/main/java/   - Pizza.java, the four concrete pizzas, PizzaFactory,
-                         PizzaStore, Main
-      src/test/java/   - CheesePizzaTest, PizzaFactoryTest, PizzaStoreTest,
-                         PizzaTest
-
