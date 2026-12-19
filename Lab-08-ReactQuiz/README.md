@@ -46,3 +46,15 @@ and model/MyState.js. The score display is derived from calculateScore.
 - Separation of concerns: reset() and buildScore(score, total) keep score
   formatting out of the component; the component just renders the returned
   string.
+
+## Architecture Diagram
+
++------------------+   renders   +---------+   calls   +--------------------+
+| IntroductionPage | ----------> | Quiz.js | --------> | scoreController.js |
++------------------+             +---------+           |  calculateScore()  |
+                                       |               +--------------------+
+                                       | reads
+                                       v
+                                +----------------------+
+                                | basic_questions.json |
+                                +----------------------+

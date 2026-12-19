@@ -54,3 +54,19 @@ there is no separate view layer: the response body is the view.
 - Single responsibility: each endpoint is one small method with one job.
 - Testability: JUnit tests call the controller through Spring Boot Test's
   request helpers, so the HTTP contract is verified without a browser.
+
+## Architecture Diagram
+
++----------------+         HTTP          +----------------------+
+| curl / browser | --------------------> |   MyRestController   |
++----------------+                       |                      |
+                                         | GET  /               |
+                                         | POST /say-hi-back    |
+                                         | POST /email-valid    |
+                                         | POST /password-q     |
+                                         +----------+-----------+
+                                                    |
+                                                    v
+                                         +----------------------+
+                                         | plain-text response  |
+                                         +----------------------+

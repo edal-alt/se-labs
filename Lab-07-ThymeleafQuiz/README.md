@@ -64,3 +64,19 @@ Flow:
 - Testable model: the model classes have their own JUnit tests (CountTest,
   GetQuestionTest, QuestionTrueFalseTest), so the quiz logic is verified
   independently of the HTTP layer.
+
+## Architecture Diagram
+
++---------------------------+  GET/POST /get_question  +------------------+
+| View: Thymeleaf templates | <-----------------------> |  HomeController  |
+| (home / question / result)|                           | @Controller      |
++---------------------------+                           | @SessionAttrs    |
+                                                        +--------+---------+
+                                                                 |
+                                            reads / writes       v
+                                                        +------------------+
+                                                        | Model: Count,    |
+                                                        | GetQuestion,     |
+                                                        | QuestionTrueFalse|
+                                                        | MyString         |
+                                                        +------------------+
