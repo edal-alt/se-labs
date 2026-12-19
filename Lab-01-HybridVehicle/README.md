@@ -2,29 +2,44 @@
 
 CSE 2102 Software Engineering — Lab 1
 
-Original Lab 1 source zip was corrupted and could not be extracted.
-This README documents the lab from its specification.
+The Build:
+The program iplements a HybridVehicle using two infrencees: Gasoline and Electric. It calculates: Gasoline MPG, Electric MPGe, Half-gas/half electric average, & Gasoline/Electricy cost per gallon/kWh. JUnit 4 is used to test the calculation, methods, and edge cases. Its split into two seperate files; c where the coding files are which include Gasoline, Electric, HybridVehicle, CarRunner,TestMe, and then the u file which include HybridVehicleTests, and TestMeTests. 
 
-## What it does
+javac - cp jUnit-4.13.2.jar
+      c/Gasoline.java
+      c/Electric.java
+      c/HybridVehicle.java
+      c/CarRunner.java
+      u/hybridVehicleTests.java
+The Test:
+Test the file using the following run in terminal 
+java -cp "junit-4.13.2.jar:hamcrest-core-1.3.jar:." org.junit.runner.JunitCost u.HybridVehicleTests
 
-GasolineInterface and ElectricInterface implemented by HybridVehicle.
-CarRunner computes MPG (gas mode), MPGe (electric mode - miles/kWh * 33.7),
-and average MPG (MPG + MPGe) / 2.
 
-## Build / run
+The Run:
 
-    javac c/*.java
-    java -cp . c.CarRunner
+java -cp "." c.CarRunner
 
-## Test (JUnit 4)
 
-    javac -cp "junit-4.13.2.jar;hamcrest-core-1.3.jar" c/*.java u/*.java
-    java -cp "junit-4.13.2.jar;hamcrest-core-1.3.jar;." org.junit.runner.JUnitCore u.TestMeTests
 
-## Architecture
+the expected output should print out the gas MPG, electric MPGe, and half gas/half electric average 
 
-GasolineInterface and ElectricInterface are two interfaces; HybridVehicle
-implements both. CarRunner instantiates HybridVehicle and calls the calc methods.
+
+
+MPG is Gas =20.0
+Electric MPGe: 144.42857142857144
+Half Gas/Electric Average: 82.21428571428572
+
+While running JUnit Tests you run the following:
+
+java -cp "junit-4.13.2.jar:hamcrest-core-1.3.jar:." org.junit.runner.JunitCost u.HybridVehicleTests
+
+which will get your expected output to look like:
+JUnit version 4.13.2
+.........
+Time: 0.015
+
+OK (9 tests)
 
 ## Architecture Diagram
 
@@ -54,8 +69,10 @@ implements both. CarRunner instantiates HybridVehicle and calls the calc methods
 
 ## Pattern discussion
 
-- Interface segregation / polymorphism: gas and electric are separate interfaces;
-  HybridVehicle implements both, so callers depend on the interface, not the
-  concrete class (Dependency Inversion).
-- Liskov Substitution: a HybridVehicle is substitutable wherever a
-  GasolineInterface or ElectricInterface is expected.
+- Interface segregation / polymorphism: Gasoline and Electric are separate
+  interfaces; HybridVehicle implements both, so callers depend on the
+  interface, not the concrete class (Dependency Inversion).
+- Liskov Substitution: a HybridVehicle is substitutable wherever a Gasoline or
+  Electric interface is expected.
+- Each interface models one energy mode, and HybridVehicle combines the two
+  without mixing their logic.
