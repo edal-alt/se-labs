@@ -1,28 +1,63 @@
-# Lab-02
-The objective of the lab is to build a pizza factory using java factory patterns creating an interesting scenario for running the pizza factory.
+# Lab 3 — Pizza Factory (Maven)
 
-# Build
-The lab an needs both Java and JUnit 4 installed (sudo apt install junit4) in Codespace. Compile all files in the Pizza and Store folders together with the Test folder(Junit4 ) being run by javac on the same path. This will compile everything into the three folders on the same location.
+CSE 2102 Software Engineering — Lab 3
 
+## What this system does
 
-# Test
-The Lab uses the following JUnit 4 test classes in the Test folder:
-PizzaTest.java - tests the base pizza (get, set, and null)
-PizzaFactoryTest.java - tests the fctory returns the right pizza
-PizzaStoreTest.java - testes the store order correct/ incorrect
-CheesePizzaTest.java - tests one concrete pizza
+The Pizza Factory from Lab 2, rebuilt as a Maven project. A PizzaStore
+delegates creation to a PizzaFactory, which produces one of four pizza types
+(Cheese, Greek, Pepperoni, GlutenFree). Each pizza implements prepare(),
+bake(), cut(), and box().
 
-Expected results 
-OK (16 tests)
+## Build
 
-# Run
-When the source files have been compiled
-Run the program with the following code:
+    mvn clean compile
 
-java -cp src Main
+## Run
 
-the program will create the pizza factory and pass it to the pizza store. The store then will order each type throught the facotry, which will then show the output of each step it has to go through which include;
-Prepare
-Bake
-Cut
-Box
+    mvn exec:java -Dexec.mainClass=Main
+
+or, after compile:
+
+    java -cp target/classes Main
+
+## Test
+
+    mvn test
+
+Tests (JUnit 4):
+- CheesePizzaTest - verifies CheesePizza implements the Pizza contract
+- PizzaFactoryTest - verifies the factory returns the right concrete type and rejects unknown names
+- PizzaStoreTest - verifies the store orders, prepares, and returns a pizza via the factory
+- PizzaTest - verifies shared Pizza behavior
+
+Expected: OK, 16 tests.
+
+## Architecture
+
+Pizza is the abstract base with prepare/bake/cut/box. Four concrete pizzas
+(CheesePizza, GreekPizza, PepperoniPizza, GlutenFreePizza) extend it.
+PizzaFactory creates pizzas by type. PizzaStore holds a PizzaFactory and
+orderPizza() calls factory.createPizza then runs the four steps. Main
+instantiates PizzaStore and orders each pizza type.
+
+### Pattern discussion
+
+- Factory pattern: PizzaFactory.createPizza(String type) centralizes object
+  creation. PizzaStore never calls new CheesePizza() directly; it asks the
+  factory. Adding a new pizza type means adding a subclass and one branch in
+  the factory - PizzaStore does not change.
+- Liskov Substitution Principle: every concrete pizza is a valid substitute
+  for Pizza. PizzaStore.orderPizza() depends only on Pizza, so any new pizza
+  type works without touching the store.
+- Template method (informal): Pizza defines the ordered steps
+  (prepare, bake, cut, box); subclasses supply the specifics.
+
+## Maven layout:
+Lab-03-Maven
+      pom.xml
+      src/main/java/   - Pizza.java, the four concrete pizzas, PizzaFactory,
+                         PizzaStore, Main
+      src/test/java/   - CheesePizzaTest, PizzaFactoryTest, PizzaStoreTest,
+                         PizzaTest
+
