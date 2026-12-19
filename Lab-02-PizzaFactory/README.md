@@ -26,3 +26,38 @@ Prepare
 Bake
 Cut
 Box
+
+## Architecture Diagram
+
+```
+                  +-------------------+
+                  |       Pizza       |  <<abstract>>
+                  | prepare()         |
+                  | bake()            |
+                  | cut()             |
+                  | box()             |
+                  +---------^---------+
+                            | extends
+        +-----------+-------+-------+-----------+
+        |           |               |           |
+  CheesePizza   GreekPizza   PepperoniPizza  GlutenFreePizza
+
+  +-------------------+  creates   +-------------------+
+  |   PizzaFactory    | ---------> |       Pizza       |
+  +-------------------+            +-------------------+
+            ^
+            | holds
+  +-------------------+
+  |    PizzaStore     | <--------- Main
+  | orderPizza(type)  |
+  +-------------------+
+```
+## Pattern discussion
+
+- Factory pattern: PizzaFactory.createPizza(String type) centralizes object creation.
+  PizzaStore never calls new CheesePizza() directly; it asks the factory. Adding a new
+  pizza type means adding a subclass and one branch in the facotry.
+- Liskov Substituion Principle: every concrete pizza (CheesePizza, GreekPizza, PepperoniPizza,
+  GlutenFreePizza) is a valid substitue for Pizza.
+- Template method (informal): Pizza defines the ordered steps (prepare, bake, but, box);
+  subclasses supply the specifics.
